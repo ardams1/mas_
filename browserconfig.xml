@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<browserconfig>
+  <msapplication>
+    <notification>
+      <polling-uri src="/" />
+      <frequency>30</frequency>
+      <cycle>1</cycle>
+    </notification>
+    <tile>
+      <square150x150logo src="/img/mstile-150x150.png"/>
+      <TileColor>#000000</TileColor>
+    </tile>
+  </msapplication>
+</browserconfig>
