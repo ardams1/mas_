@@ -5,6 +5,10 @@
 // ---- i18n translations ----
 const translations = {
   en: {
+    nav_vitrin: 'SHOWCASE',
+    mod0_title: 'SHOWCASE',
+    vitrin_full_tags: 'WEBSITE · PRODUCTION · ADS',
+    vitrin_link: 'VISIT SITE',
     nav_services: 'SERVICES',
     nav_why: 'WHY MAS ?',
     nav_insights: 'INSIGHTS',
@@ -82,6 +86,10 @@ const translations = {
     footer_craft: 'Crafted with precision.'
   },
   tr: {
+    nav_vitrin: 'VİTRİN',
+    mod0_title: 'VİTRİN',
+    vitrin_full_tags: 'SİTE · ÇEKİM · REKLAM',
+    vitrin_link: 'SİTEYİ GÖR',
     nav_services: 'HİZMETLER',
     nav_why: 'NEDEN MAS ?',
     nav_insights: 'DETAYLAR',
@@ -519,6 +527,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const headerObserver = new MutationObserver(syncLanyardWithHeader);
         headerObserver.observe(headerEl, { attributes: true, attributeFilter: ['class'] });
       }
+    }
+
+    // ── Hide card once the page is scrolled (all screen sizes) ──
+    if (lanyardWrapper) {
+      const toggleLanyard = () => {
+        lanyardWrapper.classList.toggle('is-past-hero', window.scrollY > 80);
+      };
+      window.addEventListener('scroll', toggleLanyard, { passive: true });
+      toggleLanyard();
     }
 
     // ── Passive wheel listener for responsive wheel ticks ──
